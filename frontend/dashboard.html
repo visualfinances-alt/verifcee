@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Dashboard — verifCEE</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="dashboard-body">
+
+<nav class="nav">
+  <a href="/" class="nav-logo">⚡ verifCEE</a>
+  <div class="nav-links">
+    <span id="nav-email" style="color:#888;font-size:14px"></span>
+  </div>
+  <button class="nav-cta-outline" onclick="logout()">Déconnexion</button>
+</nav>
+
+<div class="dash-layout">
+
+  <aside class="dash-sidebar">
+    <div class="user-card" id="user-card">
+      <div class="user-avatar" id="user-avatar">?</div>
+      <div class="user-info">
+        <div class="user-email" id="user-email">Chargement…</div>
+        <div class="user-plan" id="user-plan"></div>
+      </div>
+    </div>
+
+    <div class="quota-card" id="quota-card">
+      <div class="quota-label">Analyses ce mois</div>
+      <div class="quota-bar-wrap">
+        <div class="quota-bar-fill" id="quota-fill"></div>
+      </div>
+      <div class="quota-numbers" id="quota-numbers"></div>
+      <div class="quota-reset" id="quota-reset"></div>
+    </div>
+
+    <nav class="dash-nav">
+      <button class="dash-nav-item active" onclick="showTab('analyses', this)">📊 Mes analyses</button>
+      <button class="dash-nav-item" onclick="showTab('abonnement', this)">💳 Abonnement</button>
+    </nav>
+
+    <a href="/" class="btn-new-analysis">+ Nouvelle analyse</a>
+  </aside>
+
+  <main class="dash-main">
+
+    <div id="tab-analyses" class="dash-tab">
+      <div class="dash-header">
+        <h1>Mes analyses</h1>
+        <div class="dash-stats" id="dash-stats"></div>
+      </div>
+      <div id="analyses-list" class="analyses-list">
+        <div class="empty-state">
+          <div class="empty-icon">📂</div>
+          <h3>Aucune analyse</h3>
+          <p>Vos analyses apparaîtront ici</p>
+          <a href="/" class="btn-primary" style="margin-top:16px;display:inline-block">
+            Analyser un dossier
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-abonnement" class="dash-tab" style="display:none">
+      <div class="dash-header"><h1>Abonnement</h1></div>
+      <div class="plan-current" id="plan-current"></div>
+      <h2 style="margin:32px 0 20px;font-size:20px">Changer de plan</h2>
+      <div class="pricing-grid" id="pricing-grid-dash"></div>
+      <div style="margin-top:24px">
+        <button class="btn-secondary" onclick="manageStripe()">
+          Gérer mon abonnement (Stripe)
+        </button>
+      </div>
+    </div>
+
+    <div id="analysis-detail" style="display:none">
+      <button class="back-btn" onclick="closeDetail()">← Retour à la liste</button>
+      <div id="detail-content"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+<script>
+  initDashboard();
+</script>
+</body>
+</html>

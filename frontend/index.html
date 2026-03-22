@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>verifCEE — Analyse IA de dossiers CEE</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">⚡ verifCEE</div>
+  <div class="nav-links">
+    <a href="#features">Fonctionnalités</a>
+    <a href="#pricing">Tarifs</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('upload-section').scrollIntoView({behavior:'smooth'})">
+    Analyser un dossier
+  </button>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">🤖 Propulsé par Claude AI · PAC · Isolation · Chauffage</div>
+    <h1>Vérifiez vos dossiers CEE<br><span>en 30 secondes</span></h1>
+    <p class="hero-sub">Uploadez votre PDF — l'IA détecte les erreurs critiques et génère un rapport de conformité professionnel.</p>
+    <div class="hero-features">
+      <div class="hf">✓ Score /100</div>
+      <div class="hf">✓ Erreurs critiques</div>
+      <div class="hf">✓ Rapport PDF</div>
+      <div class="hf">✓ PAC / Isolation / Chauffage</div>
+    </div>
+    <button class="btn-primary" onclick="document.getElementById('upload-section').scrollIntoView({behavior:'smooth'})">
+      Analyser mon dossier →
+    </button>
+  </div>
+</section>
+
+<section class="features-section" id="features">
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="fc-icon">🔍</div>
+      <h3>Détection intelligente</h3>
+      <p>Identifie automatiquement le type CEE et applique les règles spécifiques à chaque fiche.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">📊</div>
+      <h3>Score pondéré</h3>
+      <p>Score sur 100 calculé dynamiquement : -20 pts par erreur critique, -8 pts par anomalie.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">📄</div>
+      <h3>Rapport PDF client</h3>
+      <p>Génération d'un rapport professionnel téléchargeable avec score, erreurs et résumé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="upload-section" id="upload-section">
+  <div class="upload-card">
+    <h2>Analyser un dossier CEE</h2>
+    <p class="upload-sub">Connectez-vous pour lancer votre analyse</p>
+    <div id="auth-box">
+      <div class="auth-form">
+        <input type="email" id="email-input" placeholder="votre@email.com" class="email-input"/>
+        <button class="btn-primary" onclick="requestMagicLink()">Recevoir mon lien</button>
+      </div>
+      <div id="auth-message" class="auth-message" style="display:none"></div>
+      <p class="auth-note">🔒 Connexion sans mot de passe · Lien valable 10 minutes</p>
+    </div>
+    <div id="upload-box" style="display:none">
+      <div class="quota-bar" id="quota-bar"></div>
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
+        <input type="file" id="file-input" accept="application/pdf" style="display:none"/>
+        <div class="dz-icon">📄</div>
+        <div class="dz-text">Glissez votre PDF ici</div>
+        <div class="dz-sub">ou <span>cliquez pour parcourir</span></div>
+        <div class="dz-limit">PDF · 20 Mo max</div>
+      </div>
+      <div class="file-info" id="file-info" style="display:none">
+        <span class="file-icon">📄</span>
+        <span class="file-name" id="file-name"></span>
+        <span class="file-size" id="file-size"></span>
+        <button class="file-remove" onclick="clearFile()">✕</button>
+      </div>
+      <button class="btn-analyze" id="btn-analyze" onclick="analyze()" disabled>
+        🔍 Lancer l'analyse
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="pricing">
+  <h2>Tarifs simples et transparents</h2>
+  <p class="pricing-sub">Sans engagement · Résiliable à tout moment</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Basic</div>
+      <div class="plan-price">49€<span>/mois</span></div>
+      <ul class="plan-features">
+        <li>✓ 20 analyses / mois</li>
+        <li>✓ Score + erreurs</li>
+        <li>✓ Support email</li>
+        <li class="no">✗ Rapport PDF</li>
+        <li class="no">✗ Historique complet</li>
+      </ul>
+      <button class="btn-plan" onclick="subscribe('basic')">Commencer</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="plan-badge">⭐ Populaire</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price">149€<span>/mois</span></div>
+      <ul class="plan-features">
+        <li>✓ 100 analyses / mois</li>
+        <li>✓ Analyse avancée</li>
+        <li>✓ Rapport PDF client</li>
+        <li>✓ Historique complet</li>
+        <li>✓ Support prioritaire</li>
+      </ul>
+      <button class="btn-plan btn-plan-primary" onclick="subscribe('pro')">Commencer</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Entreprise</div>
+      <div class="plan-price" style="font-size:28px;padding-top:8px">Sur devis</div>
+      <ul class="plan-features">
+        <li>✓ Analyses illimitées</li>
+        <li>✓ Accès API REST</li>
+        <li>✓ Règles CEE custom</li>
+        <li>✓ Support dédié</li>
+        <li>✓ SLA garanti</li>
+      </ul>
+      <button class="btn-plan" onclick="subscribe('enterprise')">Nous contacter</button>
+    </div>
+  </div>
+</section>
+
+<section class="result-section" id="result-section" style="display:none">
+  <div class="result-card">
+    <div class="result-header">
+      <div class="result-file" id="result-file"></div>
+      <div class="result-actions">
+        <button class="btn-secondary" onclick="downloadPDF()" id="btn-pdf">📄 Rapport PDF</button>
+        <button class="btn-secondary" onclick="reanalyze()">🔄 Réanalyser</button>
+      </div>
+    </div>
+    <div class="score-block">
+      <div class="score-wrap">
+        <svg class="score-svg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" class="score-track"/>
+          <circle cx="60" cy="60" r="52" class="score-fill" id="score-arc"
+            stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+        </svg>
+        <div class="score-center">
+          <div class="score-number" id="score-number">—</div>
+          <div class="score-label">/100</div>
+        </div>
+      </div>
+      <div class="score-meta">
+        <div class="score-type" id="score-type"></div>
+        <div class="score-status" id="score-status"></div>
+        <div class="score-risque" id="score-risque"></div>
+      </div>
+    </div>
+    <div class="result-stats" id="result-stats"></div>
+    <div class="result-block">
+      <h3 class="block-title danger">🔴 Erreurs critiques</h3>
+      <ul id="erreurs-list" class="result-list danger"></ul>
+    </div>
+    <div class="result-block">
+      <h3 class="block-title warn">🟠 Anomalies</h3>
+      <ul id="anomalies-list" class="result-list warn"></ul>
+    </div>
+    <div class="result-block">
+      <h3 class="block-title ok">🟢 Éléments conformes</h3>
+      <ul id="conformes-list" class="result-list ok"></ul>
+    </div>
+    <div class="result-block">
+      <h3 class="block-title">📋 Résumé</h3>
+      <div class="resume-box" id="resume-box"></div>
+    </div>
+    <div class="quota-info" id="quota-info"></div>
+  </div>
+</section>
+
+<div class="loader-overlay" id="loader">
+  <div class="loader-box">
+    <div class="loader-spinner"></div>
+    <div class="loader-title">Analyse en cours…</div>
+    <div class="loader-step" id="loader-step">Extraction du texte PDF</div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div>⚡ verifCEE — Analyse IA de dossiers CEE</div>
+  <div><a href="/dashboard.html">Mon espace</a></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
